@@ -7,7 +7,7 @@ import {
   Phone, MapPin, Mail,
   ChevronDown, ExternalLink, Code2, Brain, BarChart3, Globe,
   GraduationCap, Briefcase, PenLine, Copy, Check, Menu, X,
-  Sparkles, Database, Cpu, Bot, LayoutDashboard, ArrowUp,
+  Database, Cpu, Bot, LayoutDashboard, ArrowUp,
 } from "lucide-react";
 
 /* Brand icons (lucide ne remove kar diye — inline SVG) */
