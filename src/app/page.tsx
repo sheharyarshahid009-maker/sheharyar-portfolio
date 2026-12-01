@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   Phone, MapPin, Mail,
   ChevronDown, ExternalLink, Code2, Brain, BarChart3, Globe,
   GraduationCap, Briefcase, PenLine, Copy, Check, Menu, X,
-  Sparkles, Database, Cpu,
+  Sparkles, Database, Cpu, Bot, LayoutDashboard, ArrowUp,
 } from "lucide-react";
 
 /* Brand icons (lucide ne remove kar diye — inline SVG) */
@@ -43,6 +43,14 @@ function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+  );
+}
+
 /* ---------------------------------- data ---------------------------------- */
 
 const ROLES = [
@@ -59,6 +67,13 @@ const SKILLS = [
   { icon: Database, name: "Data Analysis", level: 88, desc: "Pandas, NumPy, SQL" },
   { icon: BarChart3, name: "Power BI", level: 85, desc: "Dashboards & reporting" },
   { icon: Globe, name: "Full Stack Web", level: 90, desc: "Next.js, TypeScript, Prisma" },
+];
+
+const SERVICES = [
+  { icon: Globe, name: "Websites & E-Commerce Stores", desc: "Premium business websites and online stores that sell — fast, mobile-friendly and easy to manage." },
+  { icon: LayoutDashboard, name: "Business Software & Admin Systems", desc: "Complete management systems for salons, clinics, schools, academies and construction billing." },
+  { icon: Bot, name: "AI Applications & Chatbots", desc: "AI chatbots, resume screeners, document Q&A and smart tools powered by modern LLMs." },
+  { icon: BarChart3, name: "Data Dashboards & Power BI", desc: "Interactive dashboards and reports that turn raw business data into clear decisions." },
 ];
 
 const EDUCATION = [
@@ -114,7 +129,7 @@ const PROJECTS: Project[] = [
     stack: ["Next.js", "TypeScript", "Prisma", "Supabase", "Tailwind CSS"],
     features: [
       "Premium navy & gold website for the Pakistan Business Club Forum",
-      "Nation's Leader Award (NLA 6) showcase with admin-managed sponsorship packages",
+      "Nation's Leader Awards (NLA 6) showcase with admin-managed sponsorship packages",
       "Ambassadors showcase with 180M+ combined social reach",
       "Membership applications, appointments & messages — full admin dashboard",
       "Events & news with multi-photo galleries, ID card generator & data backup",
@@ -433,6 +448,7 @@ const SOCIALS = [
 
 const NAV = [
   { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
   { href: "#work", label: "Work" },
@@ -466,6 +482,35 @@ function useTypewriter(words: string[]) {
   return text;
 }
 
+/* ------------------------------ counter hook ------------------------------ */
+
+function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const dur = 1300;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / dur, 1);
+      setVal(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, to]);
+
+  return (
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
+  );
+}
+
 /* --------------------------------- section -------------------------------- */
 
 function SectionHead({ kicker, title, desc }: { kicker: string; title: string; desc?: string }) {
@@ -479,6 +524,7 @@ function SectionHead({ kicker, title, desc }: { kicker: string; title: string; d
     >
       <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-500">{kicker}</p>
       <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-amber-600 to-amber-400" />
       {desc && <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-400">{desc}</p>}
     </motion.div>
   );
@@ -533,10 +579,15 @@ export default function Portfolio() {
       {/* Hero */}
       <section id="top" className="bg-grid relative flex min-h-screen items-center pt-16">
         <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-amber-500/[0.07] blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-400">
-              <Sparkles className="h-3.5 w-3.5" /> Welcome to my portfolio
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-400">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Available for New Projects
             </p>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
               Hi, I&apos;m <br />
@@ -553,7 +604,7 @@ export default function Portfolio() {
               and a jewellery store, all in production.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-amber-400">
+              <a href="#work" className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black shadow-[0_10px_30px_-10px_rgba(245,158,11,0.6)] transition hover:bg-amber-400">
                 View My Work
               </a>
               <a href="#contact" className="rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-zinc-200 transition hover:border-amber-500/50 hover:text-amber-400">
@@ -578,18 +629,21 @@ export default function Portfolio() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="relative mx-auto w-72 sm:w-80 lg:w-96"
           >
-            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-amber-500/30 via-transparent to-amber-500/10 blur-2xl" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-amber-500/30">
-              <Image src="/profile.jpg" alt="Engineer Muhammad Sheharyar Khan" fill className="object-cover" priority sizes="400px" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/60 via-transparent to-transparent" />
-            </div>
-            <div className="glass absolute -bottom-5 -left-5 flex items-center gap-3 px-4 py-3">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-amber-500"><Code2 className="h-5 w-5 text-black" /></span>
-              <div>
-                <p className="text-sm font-bold">Full Stack Developer</p>
-                <p className="text-xs text-zinc-400">Karachi, Pakistan</p>
+            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative">
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-amber-500/30 via-transparent to-amber-500/10 blur-2xl" />
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-amber-500/30">
+                <Image src="/profile.jpg" alt="Engineer Muhammad Sheharyar Khan" fill className="object-cover" priority sizes="400px" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/60 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
               </div>
-            </div>
+              <div className="glass absolute -bottom-5 -left-5 flex items-center gap-3 px-4 py-3">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-amber-500"><Code2 className="h-5 w-5 text-black" /></span>
+                <div>
+                  <p className="text-sm font-bold">Full Stack Developer</p>
+                  <p className="text-xs text-zinc-400">Karachi, Pakistan</p>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
         <a href="#about" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-500 transition hover:text-amber-400" aria-label="Scroll down">
@@ -601,54 +655,81 @@ export default function Portfolio() {
       <section className="border-y border-white/5 bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
           {[
-            { n: "6+", l: "Core Skills" },
-            { n: "4", l: "Degrees & Diplomas" },
-            { n: "19", l: "Live Projects" },
-            { n: "15+", l: "Site Features Shipped" },
+            { n: 19, suffix: "", l: "Live Projects" },
+            { n: 5, suffix: "", l: "Client Projects" },
+            { n: 6, suffix: "+", l: "Core Skills" },
+            { n: 4, suffix: "", l: "Degrees & Diplomas" },
           ].map((s, i) => (
             <motion.div key={s.l} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="text-center">
-              <p className="gold-text text-4xl font-extrabold">{s.n}</p>
+              <p className="gold-text text-4xl font-extrabold">
+                <Counter to={s.n} suffix={s.suffix} />
+              </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-widest text-zinc-500">{s.l}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
+      {/* Services */}
+      <section id="services" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+        <SectionHead kicker="Services" title="What I Can Build For You" desc="From a single website to a complete business system — designed, built and deployed end-to-end." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <motion.div key={s.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} whileHover={{ y: -5 }} className="glass group p-6 transition hover:border-amber-500/40 hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.35)]">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/15 text-amber-400 transition group-hover:bg-amber-500 group-hover:text-black">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <p className="mt-4 font-bold leading-snug">{s.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-500">{s.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+        <p className="mt-8 text-center text-sm text-zinc-400">
+          Have something in mind?{" "}
+          <a href="#contact" className="font-bold text-amber-400 transition hover:text-amber-300">Let&apos;s talk →</a>
+        </p>
+      </section>
+
       {/* About */}
-      <section id="about" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <SectionHead kicker="About Me" title="Engineer, Developer & Entrepreneur" />
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass mx-auto max-w-3xl p-8 sm:p-10">
-          <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-            I&apos;m <span className="font-bold text-white">Engineer Muhammad Sheharyar Khan</span>,
-            a software engineer turned data scientist based in Karachi, Pakistan. My journey
-            started with a BS in Software Engineering, and today I&apos;m pursuing a{" "}
-            <span className="font-semibold text-amber-400">Post Graduate Diploma in Data Science</span>{" "}
-            at NED University — while shipping real products to production.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            I love building things end-to-end: from Python machine learning models and Power BI
-            dashboards to full stack web apps with Next.js and TypeScript. I co-founded{" "}
-            <span className="font-semibold text-zinc-200">Zamyrix</span>, a software company,
-            and have delivered live platforms for real clients — the Pakistan Business Club Forum,
-            Mardana Lounge salon, a jewellery e-commerce store and construction billing software.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["Karachi, Pakistan", "Open to Work", "English / Urdu"].map((t) => (
-              <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300">{t}</span>
-            ))}
-          </div>
-        </motion.div>
+      <section id="about" className="border-y border-white/5 bg-white/[0.015]">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+          <SectionHead kicker="About Me" title="Engineer, Developer & Entrepreneur" />
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass mx-auto max-w-3xl p-8 sm:p-10">
+            <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
+              I&apos;m <span className="font-bold text-white">Engineer Muhammad Sheharyar Khan</span>,
+              a software engineer turned data scientist based in Karachi, Pakistan. My journey
+              started with a BS in Software Engineering, and today I&apos;m pursuing a{" "}
+              <span className="font-semibold text-amber-400">Post Graduate Diploma in Data Science</span>{" "}
+              at NED University — while shipping real products to production.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              I love building things end-to-end: from Python machine learning models and Power BI
+              dashboards to full stack web apps with Next.js and TypeScript. I co-founded{" "}
+              <span className="font-semibold text-zinc-200">Zamyrix</span>, a software company,
+              and have delivered live platforms for real clients — the Pakistan Business Club Forum,
+              Mardana Lounge salon, a jewellery e-commerce store and construction billing software.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Karachi, Pakistan", "Open to Work", "English / Urdu"].map((t) => (
+                <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300">{t}</span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </section>
 
       {/* Skills */}
-      <section id="skills" className="border-y border-white/5 bg-white/[0.015]">
+      <section id="skills">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="What I Do" title="Skills & Expertise" desc="A blend of software engineering, data science and product thinking." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SKILLS.map((s, i) => {
               const Icon = s.icon;
               return (
-                <motion.div key={s.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 3) * 0.1 }} className="glass group p-6 transition hover:border-amber-500/30">
+                <motion.div key={s.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 3) * 0.1 }} whileHover={{ y: -5 }} className="glass group p-6 transition hover:border-amber-500/30">
                   <div className="flex items-center gap-4">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-400 transition group-hover:bg-amber-500 group-hover:text-black">
                       <Icon className="h-6 w-6" />
@@ -670,45 +751,51 @@ export default function Portfolio() {
       </section>
 
       {/* Education */}
-      <section id="education" className="mx-auto max-w-4xl px-4 py-24 sm:px-6">
-        <SectionHead kicker="Journey" title="Education" />
-        <div className="relative ml-3 space-y-8 border-l-2 border-white/10 pl-8">
-          {EDUCATION.map((e, i) => (
-            <motion.div key={e.title} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="relative">
-              <span className={`absolute -left-[41px] top-1 grid h-6 w-6 place-items-center rounded-full border-2 ${e.current ? "border-amber-400 bg-amber-400/20" : "border-zinc-700 bg-[#0a0a0f]"}`}>
-                {e.current && <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />}
-              </span>
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-500">{e.period}{e.current && " · Ongoing"}</p>
-              <h3 className="mt-1 flex items-center gap-2 text-lg font-bold">
-                <GraduationCap className="h-5 w-5 text-amber-400" /> {e.title}
-              </h3>
-              <p className="text-sm font-medium text-zinc-300">{e.place}</p>
-              <p className="mt-1 text-sm text-zinc-500">{e.desc}</p>
-            </motion.div>
-          ))}
+      <section id="education" className="border-y border-white/5 bg-white/[0.015]">
+        <div className="mx-auto max-w-4xl px-4 py-24 sm:px-6">
+          <SectionHead kicker="Journey" title="Education" />
+          <div className="relative ml-3 space-y-8 border-l-2 border-white/10 pl-8">
+            {EDUCATION.map((e, i) => (
+              <motion.div key={e.title} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="relative">
+                <span className={`absolute -left-[41px] top-1 grid h-6 w-6 place-items-center rounded-full border-2 ${e.current ? "border-amber-400 bg-amber-400/20" : "border-zinc-700 bg-[#0a0a0f]"}`}>
+                  {e.current && <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />}
+                </span>
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-500">{e.period}{e.current && " · Ongoing"}</p>
+                <h3 className="mt-1 flex items-center gap-2 text-lg font-bold">
+                  <GraduationCap className="h-5 w-5 text-amber-400" /> {e.title}
+                </h3>
+                <p className="text-sm font-medium text-zinc-300">{e.place}</p>
+                <p className="mt-1 text-sm text-zinc-500">{e.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Work */}
-      <section id="work" className="border-y border-white/5 bg-white/[0.015]">
+      <section id="work">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="Featured Projects" title="My Work" desc="Real products, live in production — web platforms, AI applications and data dashboards." />
           <div className="space-y-8">
-            {PROJECTS.map((project) => (
-              <motion.div key={project.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass overflow-hidden">
+            {PROJECTS.map((project, pi) => (
+              <motion.div key={project.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -5 }} className="glass overflow-hidden transition-shadow hover:shadow-[0_25px_60px_-20px_rgba(245,158,11,0.25)]">
+                <div className="h-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600" />
                 <div className="grid lg:grid-cols-2">
-                  <div className="relative min-h-72 bg-gradient-to-br from-amber-500/20 via-[#0a0a0f] to-[#0a0a0f] p-8 sm:p-10">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-black">
+                  <div className="relative min-h-72 overflow-hidden bg-gradient-to-br from-amber-500/20 via-[#0a0a0f] to-[#0a0a0f] p-8 sm:p-10">
+                    <span className="pointer-events-none absolute -bottom-6 right-4 select-none text-[7rem] font-extrabold leading-none text-white/[0.04]">
+                      {String(pi + 1).padStart(2, "0")}
+                    </span>
+                    <span className="relative inline-flex items-center gap-2 rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-black">
                       <Briefcase className="h-3.5 w-3.5" /> {project.badge}
                     </span>
-                    <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">{project.title}</h3>
-                    <p className="mt-2 text-sm text-zinc-400">{project.tagline}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <h3 className="relative mt-5 text-2xl font-extrabold sm:text-3xl">{project.title}</h3>
+                    <p className="relative mt-2 text-sm text-zinc-400">{project.tagline}</p>
+                    <div className="relative mt-5 flex flex-wrap gap-2">
                       {project.stack.map((t) => (
                         <span key={t} className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">{t}</span>
                       ))}
                     </div>
-                    <div className="mt-7 flex flex-wrap gap-3">
+                    <div className="relative mt-7 flex flex-wrap gap-3">
                       {project.link && (
                         <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-amber-400">
                           {project.linkLabel} <ExternalLink className="h-4 w-4" />
@@ -739,29 +826,32 @@ export default function Portfolio() {
       </section>
 
       {/* Blog */}
-      <section id="blog" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <SectionHead kicker="Thoughts" title="Blog" desc="Notes on building, data and business." />
-        <div className="grid gap-5 md:grid-cols-3">
-          {POSTS.map((p, i) => (
-            <motion.article key={p.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="glass group cursor-pointer p-6 transition hover:border-amber-500/30">
-              <p className="flex items-center gap-2 text-xs font-semibold text-amber-500"><PenLine className="h-3.5 w-3.5" /> {p.date}</p>
-              <h3 className="mt-3 text-lg font-bold leading-snug transition group-hover:text-amber-300">{p.title}</h3>
-              <p className="mt-2 text-sm text-zinc-500">{p.desc}</p>
-              <p className="mt-4 text-sm font-semibold text-amber-400 opacity-0 transition group-hover:opacity-100">Read more →</p>
-            </motion.article>
-          ))}
+      <section id="blog" className="border-y border-white/5 bg-white/[0.015]">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+          <SectionHead kicker="Thoughts" title="Blog" desc="Notes on building, data and business." />
+          <div className="grid gap-5 md:grid-cols-3">
+            {POSTS.map((p, i) => (
+              <motion.article key={p.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -5 }} className="glass group cursor-pointer p-6 transition hover:border-amber-500/30">
+                <p className="flex items-center gap-2 text-xs font-semibold text-amber-500"><PenLine className="h-3.5 w-3.5" /> {p.date}</p>
+                <h3 className="mt-3 text-lg font-bold leading-snug transition group-hover:text-amber-300">{p.title}</h3>
+                <p className="mt-2 text-sm text-zinc-500">{p.desc}</p>
+                <p className="mt-4 text-sm font-semibold text-amber-400 opacity-0 transition group-hover:opacity-100">Read more →</p>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="border-t border-white/5 bg-white/[0.015]">
+      <section id="contact">
         <div className="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6">
           <SectionHead kicker="Get In Touch" title="Let's Work Together" desc="Have a project in mind? My inbox is always open." />
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass mx-auto max-w-2xl space-y-3 p-6 sm:p-8">
             {[
-              { icon: Phone, label: "Phone", value: "03396030012", href: "tel:03396030012" },
+              { icon: Phone, label: "Phone / WhatsApp", value: "0339 6030012", href: "https://wa.me/923396030012" },
+              { icon: Mail, label: "Email", value: "sheharyariphonewala@gmail.com", href: "mailto:sheharyariphonewala@gmail.com" },
               { icon: MapPin, label: "Location", value: "Defence Phase II, Karachi, Pakistan", href: undefined },
-              { icon: Mail, label: "GitHub", value: "github.com/sheharyarshahid009-maker", href: "https://github.com/sheharyarshahid009-maker" },
+              { icon: GithubIcon, label: "GitHub", value: "github.com/sheharyarshahid009-maker", href: "https://github.com/sheharyarshahid009-maker" },
             ].map((c) => {
               const Icon = c.icon;
               const inner = (
@@ -806,7 +896,25 @@ export default function Portfolio() {
       <footer className="border-t border-white/5 py-8 text-center">
         <p className="text-sm text-zinc-500">© {new Date().getFullYear()} <span className="font-bold text-zinc-300">Engineer Muhammad Sheharyar Khan</span></p>
         <p className="mt-1 text-xs text-zinc-600">Built with Next.js, TypeScript & Tailwind CSS</p>
+        <a href="#top" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 transition hover:text-amber-300">
+          <ArrowUp className="h-3.5 w-3.5" /> Back to top
+        </a>
       </footer>
+
+      {/* WhatsApp float */}
+      <motion.a
+        href="https://wa.me/923396030012"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1, duration: 0.4 }}
+        whileHover={{ scale: 1.1 }}
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.7)]"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </motion.a>
     </div>
   );
 }
