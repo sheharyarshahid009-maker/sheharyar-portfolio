@@ -248,6 +248,22 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    title: "ScanDoc AI — Photo to Excel & Word Converter",
+    tagline: "AI document scanner — upload a photo, get text, Excel or Word — live in production",
+    link: "https://scandoc-jicb8sgcsqqsw8keetdkwg.streamlit.app/",
+    linkLabel: "Try Live Demo",
+    badge: "AI / Vision",
+    stack: ["Python", "Google Gemini", "Streamlit", "pandas", "python-docx"],
+    features: [
+      "Upload any photo — AI reads and extracts all of its text",
+      "Table photos (marksheets, bills, lists) convert into real Excel files",
+      "Document photos convert into formatted Word documents",
+      "Auto detection: table vs document, with manual mode selection",
+      "Instant downloads — .xlsx, .docx and .txt",
+      "Deployed live on Streamlit Cloud",
+    ],
+  },
+  {
     title: "Face Mask Detection — AI Web App",
     tagline: "Deep learning CNN model with 98.99% accuracy — live in production",
     link: "https://face-mask-detection-iumysnykxrf6auqnvn2xxt.streamlit.app/",
@@ -655,7 +671,7 @@ export default function Portfolio() {
       <section className="border-y border-white/5 bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
           {[
-            { n: 19, suffix: "", l: "Live Projects" },
+            { n: 20, suffix: "", l: "Live Projects" },
             { n: 5, suffix: "", l: "Client Projects" },
             { n: 6, suffix: "+", l: "Core Skills" },
             { n: 4, suffix: "", l: "Degrees & Diplomas" },
