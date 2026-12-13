@@ -123,7 +123,7 @@ const PROJECTS: Project[] = [
   {
     title: "PBCF — Pakistan Business Club Forum",
     tagline: "Official website & admin dashboard for a national business forum — live in production",
-    link: "https://pbcf-livid.vercel.app",
+    link:"https://www.pbcf.pk",
     linkLabel: "Visit Live Site",
     badge: "Client Project",
     stack: ["Next.js", "TypeScript", "Prisma", "Supabase", "Tailwind CSS"],
@@ -689,7 +689,7 @@ export default function Portfolio() {
       <section className="border-y border-white/5 bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
           {[
-            { n: 20, suffix: "", l: "Live Projects" },
+            { n: 21, suffix: "", l: "Live Projects" },
             { n: 5, suffix: "", l: "Client Projects" },
             { n: 6, suffix: "+", l: "Core Skills" },
             { n: 4, suffix: "", l: "Degrees & Diplomas" },
