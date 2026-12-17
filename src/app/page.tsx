@@ -155,6 +155,24 @@ const PROJECTS: Project[] = [
   ],
 },
   {
+    title: "Kahwa - The Coffee House",
+    tagline: "Premium coffee house platform with online ordering, table booking & admin-controlled deals - live in production",
+    link: "https://kahwa-five.vercel.app",
+    linkLabel: "Visit Live Site",
+    link2: "https://kahwa-five.vercel.app/admin",
+    link2Label: "Admin Dashboard",
+    badge: "Full Stack Web App",
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "WhatsApp API"],
+    features: [
+      "Premium dark coffee-house website with preloader, announcement popup & 26-item menu",
+      "Online ordering with cart, pickup/delivery, WhatsApp checkout & live order tracking",
+      "Make Your Own Coffee builder, Coffee Finder, loyalty card, gift cards & beans shop",
+      "Table booking, events & birthday packages, coffee subscription plans",
+      "Admin dashboard: orders, bookings, revenue & full website settings control",
+      "Deals of the Day with countdown, Instagram wall, chatbot & table QR menu",
+    ],
+  },
+  {
     title: "Mardana Lounge — Salon Website & Management System",
     tagline: "Premium salon platform with bookings & complete business management — live in production",
     link: "https://mardana-lounge.vercel.app",
@@ -689,7 +707,7 @@ export default function Portfolio() {
       <section className="border-y border-white/5 bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
           {[
-            { n: 21, suffix: "", l: "Live Projects" },
+            { n: 22, suffix: "", l: "Live Projects" },
             { n: 5, suffix: "", l: "Client Projects" },
             { n: 6, suffix: "+", l: "Core Skills" },
             { n: 4, suffix: "", l: "Degrees & Diplomas" },
