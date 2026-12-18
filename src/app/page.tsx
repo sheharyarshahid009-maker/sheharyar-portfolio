@@ -173,6 +173,24 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    title: "Dulhania - Bridal Boutique",
+    tagline: "Premium bridal boutique platform with online ordering, appointments & admin control - live in production",
+    link: "https://dulhania.vercel.app",
+    linkLabel: "Visit Live Site",
+    link2: "https://dulhania.vercel.app/admin",
+    link2Label: "Admin Dashboard",
+    badge: "Full Stack Web App",
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "WhatsApp API"],
+    features: [
+      "Premium maroon & gold bridal boutique with preloader and announcement popup",
+      "Online dress ordering with size selection, WhatsApp checkout & order tracking",
+      "Bridal appointment booking, Dress Finder quiz, wishlist & bridal packages",
+      "Size guide, price calculator, rent-a-bridal-dress & gallery",
+      "Admin dashboard: orders, appointments, status flow & website settings control",
+      "Sale countdown, Instagram wall & premium chatbot",
+    ],
+  },
+  {
     title: "Mardana Lounge — Salon Website & Management System",
     tagline: "Premium salon platform with bookings & complete business management — live in production",
     link: "https://mardana-lounge.vercel.app",
@@ -707,7 +725,7 @@ export default function Portfolio() {
       <section className="border-y border-white/5 bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
           {[
-            { n: 22, suffix: "", l: "Live Projects" },
+            { n: 23, suffix: "", l: "Live Projects" },
             { n: 5, suffix: "", l: "Client Projects" },
             { n: 6, suffix: "+", l: "Core Skills" },
             { n: 4, suffix: "", l: "Degrees & Diplomas" },
